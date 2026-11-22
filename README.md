@@ -1,36 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cant Web — Landing Page (Next.js + Tailwind CSS)
 
-## Getting Started
+Landing page modern, responsif, dan siap dideploy langsung ke **Vercel** menggunakan framework **Next.js** (App Router) dan **Tailwind CSS**.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🚀 Fitur Utama
+
+- **Framework**: Next.js (App Router & React Server Components)
+- **Styling**: Tailwind CSS modern
+- **Type Safety**: TypeScript bawaan
+- **Optimalisasi**: Fast LCP, SEO-friendly metadata, performa tinggi
+- **Deployment Ready**: Terkonfigurasi untuk Vercel (Zero-Config)
+
+---
+
+## 📁 Struktur Folder
+
+```text
+cant-web/
+├── public/                 # Aset statis (gambar, icon, svg)
+├── src/
+│   ├── app/
+│   │   ├── globals.css     # Styling global Tailwind
+│   │   ├── layout.tsx      # Root layout & Metadata
+│   │   └── page.tsx        # Halaman utama landing page
+│   └── components/         # Komponen modular landing page
+│       ├── Navbar.tsx      # Header & Navigasi
+│       ├── Hero.tsx        # Hero section & CTA
+│       ├── Features.tsx    # Fitur-fitur unggulan
+│       ├── Pricing.tsx     # Tabel paket harga
+│       ├── Faq.tsx         # Pertanyaan umum (FAQ)
+│       └── Footer.tsx      # Footer & tautan navigasi
+├── vercel.json             # Konfigurasi deployment Vercel
+├── next.config.ts          # Konfigurasi Next.js
+├── tsconfig.json           # Konfigurasi TypeScript
+└── package.json            # Daftar script & dependencies
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 💻 Menjalankan Secara Lokal
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Masuk ke direktori proyek:
+   ```bash
+   cd cant-web
+   ```
 
-## Learn More
+2. Jalankan development server:
+   ```bash
+   npm run dev
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+3. Buka browser dan akses:
+   [http://localhost:3000](http://localhost:3000)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🛠️ Build untuk Produksi
 
-## Deploy on Vercel
+Untuk memastikan tidak ada error sebelum dideploy:
+```bash
+npm run build
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🌐 Panduan Deploy ke Vercel
+
+Ada dua cara mudah untuk mendeploy proyek ini ke Vercel:
+
+### Cara 1: Menggunakan Git & Vercel Dashboard (Rekomendasi)
+
+1. **Inisialisasi Git dan Push ke GitHub**:
+   ```bash
+   cd cant-web
+   git add .
+   git commit -m "feat: initial landing page cant-web"
+   git remote add origin https://github.com/<username-anda>/cant-web.git
+   git branch -M main
+   git push -u origin main
+   ```
+2. Buka [Vercel Dashboard](https://vercel.com/new).
+3. Klik tombol **"Add New Project"** lalu pilih **"Import"** repository `cant-web`.
+4. Vercel akan otomatis mendeteksi framework **Next.js**.
+5. Klik **"Deploy"**. Dalam hitungan detik website Anda akan langsung aktif dengan URL Vercel (misal: `cant-web.vercel.app`).
+
+### Cara 2: Menggunakan Vercel CLI
+
+1. Install Vercel CLI jika belum terpasang:
+   ```bash
+   npm install -g vercel
+   ```
+2. Jalankan perintah deploy dari folder proyek:
+   ```bash
+   vercel
+   ```
+3. Ikuti petunjuk di terminal untuk menghubungkan akun Vercel Anda.
+4. Untuk deploy ke production:
+   ```bash
+   vercel --prod
+   ```
