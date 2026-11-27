@@ -1,28 +1,43 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Montserrat, Poppins } from "next/font/google";
 import "./globals.css";
+import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
+import { CartProvider } from "@/context/CartContext";
+import Navbar from "@/components/Navbar";
+import CartDrawer from "@/components/CartDrawer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const montserrat = Montserrat({
+  variable: "--font-display",
   subsets: ["latin"],
+  weight: ["800", "900"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const poppins = Poppins({
+  variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
 });
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0f172a",
+  themeColor: "#FAFAFA",
 };
 
 export const metadata: Metadata = {
-  title: "Cant Web — Modern High-Performance Landing Page",
+  title: "CANT — Tropical Trio Canned Soda | Less Plastic",
   description:
-    "Landing page modern, elegan, dan berkecepatan tinggi yang dibangun menggunakan Next.js dan Tailwind CSS, siap dideploy ke Vercel.",
-  keywords: ["cant-web", "nextjs", "landing page", "tailwind css", "vercel deployment"],
+    "Minuman soda buah kaleng eksklusif memadukan mangga, leci, dan jeruk dalam kemasan kaleng aluminium 100% bebas plastik.",
+  keywords: [
+    "cant soda",
+    "tropical trio",
+    "canned soda",
+    "less plastic",
+    "mangga leci jeruk",
+    "eco friendly beverage",
+  ],
 };
 
 export default function RootLayout({
@@ -33,10 +48,16 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
+      className={`${montserrat.variable} ${poppins.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-slate-950 text-slate-100 selection:bg-indigo-500 selection:text-white">
-        {children}
+      <body className="min-h-full flex flex-col bg-[#FAFAFA] text-[#111827]">
+        <SmoothScrollProvider>
+          <CartProvider>
+            <Navbar />
+            <CartDrawer />
+            {children}
+          </CartProvider>
+        </SmoothScrollProvider>
       </body>
     </html>
   );

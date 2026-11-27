@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
+@theme {
+  --font-display: var(--font-display), 'Montserrat', sans-serif;
+  --font-sans: var(--font-sans), 'Poppins', sans-serif;
+  
+  --color-bg-primary: #FAFAFA;
+  --color-bg-secondary: #F1F3F5;
+  --color-bg-card-white: #FFFFFF;
+  --color-bg-dark: #0A0A0A;
+  
+  --color-text-primary: #111827;
+  --color-text-secondary: #4B5563;
+  --color-text-muted: #9CA3AF;
+  
+  --color-brand-mango: #FFB800;
+  --color-brand-lychee: #FF4D79;
+  --color-brand-orange: #FF6B00;
+  
+  --color-accent-blue: #0066FF;
+  --color-accent-pink: #FF2E7E;
+  --color-accent-eco: #10B981;
+  --color-accent-dark: #111827;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #FAFAFA;
+  --bg-secondary: #F1F3F5;
+  --bg-card-white: #FFFFFF;
+  --bg-dark: #0A0A0A;
+
+  --text-primary: #111827;
+  --text-secondary: #4B5563;
+  --text-muted: #9CA3AF;
+
+  --brand-mango: #FFB800;
+  --brand-lychee: #FF4D79;
+  --brand-orange: #FF6B00;
+  --trio-gradient: linear-gradient(135deg, #FFB800 0%, #FF6B00 50%, #FF4D79 100%);
+
+  --accent-blue: #0066FF;
+  --accent-pink: #FF2E7E;
+  --accent-eco: #10B981;
+  --accent-dark: #111827;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Base Body Styles */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+  selection-background-color: #0A0A0A;
+  selection-color: #FFFFFF;
+}
+
+/* Headings use Display Font */
+h1, h2, h3, .font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+/* Lenis Recommended Smooth Scroll Styles */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Custom Utilities for Ambient Glow & Anotation */
+.ambient-glow {
+  background: radial-gradient(circle, rgba(0, 102, 255, 0.12) 0%, rgba(255, 46, 126, 0.1) 45%, rgba(255, 184, 0, 0.08) 70%, transparent 100%);
 }

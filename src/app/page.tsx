@@ -1,21 +1,22 @@
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import Features from "@/components/Features";
-import Pricing from "@/components/Pricing";
-import Faq from "@/components/Faq";
-import Footer from "@/components/Footer";
+import { Suspense } from "react";
+import HeroSection from "@/components/sections/HeroSection";
+import TrioFusionSection from "@/components/sections/TrioFusionSection";
+import InsideStorySection from "@/components/sections/InsideStorySection";
+import PackSelectorSection from "@/components/sections/PackSelectorSection";
+import ReviewsAndFooter from "@/components/sections/ReviewsAndFooter";
+
+export const instant = false;
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
-      <Navbar />
-      <main className="flex-1">
-        <Hero />
-        <Features />
-        <Pricing />
-        <Faq />
-      </main>
-      <Footer />
-    </div>
+    <main className="flex min-h-screen flex-col bg-[#FAFAFA] text-[#111827]">
+      <Suspense fallback={null}>
+        <HeroSection />
+        <TrioFusionSection />
+        <InsideStorySection />
+        <PackSelectorSection />
+        <ReviewsAndFooter />
+      </Suspense>
+    </main>
   );
 }
